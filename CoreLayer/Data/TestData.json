@@ -1,0 +1,14 @@
+{
+  "ValidUser": {
+    "FirstName": "Karolina",
+    "LastName": "Didur",
+    "Email": "placeholder@email",
+    "Address": "Wrong Street 234",
+    "City": "Tbilisi",
+    "Region": "Tbilisi",
+    "ZipCode": "0159",
+    "Country": "Georgia",
+    "LoginName": "placeholder",
+    "Password": "fake123$"
+  }
+}
