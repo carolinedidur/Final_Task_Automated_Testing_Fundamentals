@@ -21,13 +21,15 @@ namespace CoreLayer
         public static void Init()
         {
             var configuration = new ConfigurationBuilder()
-                .SetBasePath(Directory.GetCurrentDirectory())
+                .SetBasePath(AppDomain.CurrentDomain.BaseDirectory)
                 .AddJsonFile("appsettings.json", optional: true, reloadOnChange: true)
                 .Build();
 
             BrowserType = configuration["BrowserType"] ?? "Chrome";
             ApplicationUrl = configuration["ApplicationUrl"] ?? string.Empty;
-            TestDataPath = configuration["TestDataPath"] ?? string.Empty;
+            
+            var partialPath = configuration["TestDataPath"] ?? string.Empty;
+            TestDataPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, partialPath);
 
             var json = File.ReadAllText(TestDataPath);
             TestData = JsonSerializer.Deserialize<Data.TestData>(json) ?? throw new InvalidOperationException("TestData.json could not be deserialized. Please check the file content.");
